@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập Nhật Hồ Sơ Nhà Hàng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .checkbox-label {
+            display: inline;
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #545b62;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cập Nhật Hồ Sơ Nhà Hàng</h1>
+        
+        <form action="/merchant/update-profile" method="POST">
+            
+            <!-- TRƯỜNG 1: Tên cửa hàng -->
+            <div class="form-group">
+                <label for="name">Tên cửa hàng:</label>
+                <input type="text" 
+                       id="name" 
+                       name="name" 
+                       placeholder="Nhập tên cửa hàng" 
+                       required />
+            </div>
+            
+            <!-- TRƯỜNG 2: Số điện thoại -->
+            <div class="form-group">
+                <label for="phone">Số điện thoại:</label>
+                <input type="tel" 
+                       id="phone" 
+                       name="phone" 
+                       placeholder="Nhập số điện thoại" 
+                       required />
+            </div>
+            
+            <!-- TRƯỜNG 3: Trạng thái Active (Mở/Đóng cửa) -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="hidden" name="active" value="false" />
+                    <input type="checkbox" 
+                           id="active" 
+                           name="active" 
+                           value="true" />
+                    
+                    <label for="active" class="checkbox-label">Đang mở cửa (Active)</label>
+                </div>
+            </div>
+            
+            <!-- Nút submit và reset -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Lưu thông tin</button>
+                <button type="reset" class="btn-reset">Xóa dữ liệu</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
